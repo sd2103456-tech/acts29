@@ -507,6 +507,30 @@ function applySchoolMode(nm) {
   const fn = document.querySelector('footer .wrap > div[style]'); if (fn) fn.textContent = '샘플 영상의 학생과 사진은 AI로 만든 가상 이미지예요.';
 }
 
+
+/* ===== 새 형식 샘플(만화책 버전 홍보지)로 들어온 학교: 홍보지와 같은 내용으로 맞춤 (2026-11-30, 백운초부터) ===== */
+const NEW_FORMAT = { QSHLX2: true };
+function applyNewFormat(nm) {
+  const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
+  const txt = (sel, t) => { const el = $(sel); if (el) el.textContent = t; };
+  set('#heroSub', '보내 드린 홍보지의 샘플 영상이에요.<br>샘플을 보시고 바로 아래에서 신청하실 수 있어요.');
+  txt('#heroNote', '샘플 속 학생은 AI로 만든 가상 인물이에요. 사진을 보내 주시면 샘플 속 얼굴을 우리 학생들 얼굴로 바꿔 드려요.');
+  txt('#scenes .sec-sub', '약 2분 분량, 여섯 장면으로 구성돼요.');
+  const sc = [['학교 찾아가는 인트로', '지구에서 우리 학교까지 찾아가며 영상이 열려요'], ['학생별 꿈 소개', '학생 한 명 한 명의 사진, 이름, 장래희망을 소개해요'],
+    ['1학년부터 6학년까지', '입학부터 졸업까지 6년을 만화 여섯 칸에 담아요'], ['6학년의 기록', '한 해의 활동 사진을 사진첩처럼 넘겨요'],
+    ['선생님의 편지', '담임 선생님의 축하 편지를 담아요'], ['졸업 축하 엔딩', '모두의 졸업을 축하하며 마무리해요']];
+  set('#scenes .scenes', sc.map((x, i) => `<div class="scene"><span class="num">${i + 1}</span><div><b>${x[0]}</b><small>${x[1]}</small></div></div>`).join(''));
+  txt('#scenes .note', '샘플 속 학생은 AI로 만든 가상 인물이에요. 사진을 보내 주시면 우리 학생들 얼굴로 바꿔 드리고, 구성도 학교에 맞게 바꿀 수 있어요.');
+  txt('#process .steps li:nth-child(3) small', '학생 사진과 이름·장래희망, 활동 사진을 안내해 드리는 방법으로 보내 주세요.');
+  txt('#process .steps li:nth-child(4) small', '샘플 속 얼굴을 우리 학생들 얼굴로 바꾸고, 보내 주신 사진으로 우리 학교만의 영상을 만들어요.');
+  set('#prepare .prep', [['학생 사진 + 이름·장래희망', '사진을 보내 주시면 샘플 속 얼굴을 우리 학생들 얼굴로 바꿔 드려요.'],
+    ['활동 사진 · 추억 사진 20~30여 장', '사진 제목은 지정해 주셔도, 안 해 주셔도 돼요.'],
+    ['담임 선생님 사진과 편지', '편지는 글로 주셔도, 영상으로 찍어 보내 주셔도 돼요.']].map(x => `<div class="item"><b>${x[0]}</b><small>${x[1]}</small></div>`).join(''));
+  set('#price .amount', '15만 <small>원</small>');
+  txt('#price p', '구성을 바꾸거나 추가하고 싶으신 경우 비용이 추가될 수 있어요. 상담 때 정확히 안내해 드려요.');
+  const fn = document.querySelector('footer .wrap > div[style]'); if (fn) fn.textContent = '샘플 영상의 학생은 AI로 만든 가상 인물이에요.';
+}
+
 async function initHero() {
   if (!CONFIG.API_URL) $('#demoBanner').hidden = false;
   INST = await lookupInstitution(CODE);
@@ -524,6 +548,7 @@ async function initHero() {
     media.innerHTML = INST.videoId ? renderVideo(INST.videoId, nm) : renderCollage();
     if (!INST.videoId) $('#heroNote').textContent = '우리 원 샘플 영상은 준비 중이에요. 아래 장면 예시를 먼저 봐 주세요. 예시 속 어린이와 사진은 AI로 만든 가상 이미지예요.';
     if (isSchoolName(nm)) applySchoolMode(nm);
+    if (NEW_FORMAT[CODE]) applyNewFormat(nm);
   } else {
     media.innerHTML = renderCollage();
     $('#heroNote').textContent = '홍보지의 QR코드로 들어오시면 우리 원 샘플 영상을 바로 보실 수 있어요. 예시 속 어린이와 사진은 AI로 만든 가상 이미지예요.';
