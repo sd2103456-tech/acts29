@@ -548,7 +548,7 @@ async function initHero() {
     media.innerHTML = INST.videoId ? renderVideo(INST.videoId, nm) : renderCollage();
     if (!INST.videoId) $('#heroNote').textContent = '우리 원 샘플 영상은 준비 중이에요. 아래 장면 예시를 먼저 봐 주세요. 예시 속 어린이와 사진은 AI로 만든 가상 이미지예요.';
     if (isSchoolName(nm)) applySchoolMode(nm);
-    if (NEW_FORMAT[CODE]) applyNewFormat(nm);
+    if (NEW_FORMAT[CODE] || isSchoolName(nm)) applyNewFormat(nm);   // 2026-12-01: 충북 초등 119곳 모두 새 형식(15만 원)
   } else {
     media.innerHTML = renderCollage();
     $('#heroNote').textContent = '홍보지의 QR코드로 들어오시면 우리 원 샘플 영상을 바로 보실 수 있어요. 예시 속 어린이와 사진은 AI로 만든 가상 이미지예요.';
